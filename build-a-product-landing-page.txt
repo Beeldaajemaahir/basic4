@@ -1,0 +1,384 @@
+** start of index.html **
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Landing Page</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="header">
+    <div class="container">
+      <div class="logo-nav">
+        <img id="header-img" src="https://via.placeholder.com/120x50?text=Logo" alt="Logo">
+        <nav id="nav-bar">
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#video-section">Video</a>
+          <a class="nav-link" href="#signup">Signup</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="features" class="section features">
+      <div class="container">
+        <h1 class="hero-title">Amazing Product</h1>
+        <p class="hero-subtitle">Make your life easier, faster, and more enjoyable.</p>
+        <div class="cards">
+          <div class="card">
+            <h3>Fast</h3>
+            <p>Performance tuned to deliver results instantly.</p>
+          </div>
+          <div class="card">
+            <h3>Reliable</h3>
+            <p>Built to stay up when you need it most.</p>
+          </div>
+          <div class="card">
+            <h3>Beautiful</h3>
+            <p>Design that delights without distraction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="video-section" class="section video-wrapper">
+      <div class="container">
+        <h2>See It In Action</h2>
+        <div class="video-container">
+          <iframe id="video" width="560" height="315"
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+            title="Product demo video"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="signup" class="section signup">
+      <div class="container">
+        <h2>Get Early Access</h2>
+        <form id="form" action="https://www.freecodecamp.com/email-submit" method="POST">
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <input type="submit" id="submit" value="Notify Me" />
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Awesome Product Inc. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+** end of index.html **
+
+** start of styles.css **
+
+:root {
+  --bg:#0f111a;
+  --card:#1f2336;
+  --text:#f5f7ff;
+  --accent:#7b5af0;
+  --radius:12px;
+  --transition:.25s ease;
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background: linear-gradient(135deg,#0f111a 0%,#1f2336 80%);
+  color: var(--text);
+  line-height:1.5;
+  min-height:100vh;
+}
+
+.container {
+  max-width:1080px;
+  margin:0 auto;
+  padding:1rem 1rem 3rem;
+}
+
+/* HEADER / NAV */
+#header {
+  position: fixed;
+  top:0;
+  left:0;
+  right:0;
+  background: rgba(15,17,26,.95);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding:0.75rem 0;
+  gap:1rem;
+}
+
+#header-img {
+  display: block;
+  height:50px;
+  width:auto;
+  border-radius:6px;
+  object-fit:contain;
+}
+
+#nav-bar {
+  display: flex;
+  gap:1rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration:none;
+  padding:0.5rem 1rem;
+  border-radius:8px;
+  font-weight:600;
+  font-size:0.9rem;
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-link::after {
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:3px;
+  width:0;
+  background: var(--accent);
+  transition: var(--transition);
+  border-radius:2px;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.nav-link:hover::after {
+  width:100%;
+}
+
+/* SPACING TO COMPENSATE FOR FIXED HEADER */
+main {
+  padding-top:100px;
+}
+
+/* FEATURES */
+.features {
+  padding:2rem 0 3rem;
+  text-align:center;
+}
+
+.hero-title {
+  font-size:3.5rem;
+  margin:0;
+}
+
+.hero-subtitle {
+  font-size:1.25rem;
+  margin:0.5rem 0 2rem;
+  opacity:0.9;
+}
+
+.cards {
+  display: flex;
+  gap:1rem;
+  margin-top:1.5rem;
+  flex-wrap: wrap;
+  justify-content:center;
+}
+
+.card {
+  background: var(--card);
+  padding:1.25rem 1rem;
+  border-radius:16px;
+  flex:1 1 250px;
+  min-width:220px;
+  position: relative;
+  overflow:hidden;
+  transition: transform .2s ease;
+}
+
+.card h3 {
+  margin-top:0;
+  margin-bottom:0.5rem;
+}
+
+.card p {
+  margin:0;
+  font-size:0.95rem;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 60px -10px rgba(123,90,240,.35);
+}
+
+/* VIDEO SECTION */
+.video-wrapper {
+  padding:2rem 0;
+  text-align:center;
+}
+
+.video-wrapper h2 {
+  margin-bottom:1rem;
+}
+
+.video-container {
+  max-width:800px;
+  margin:0 auto;
+  aspect-ratio:16/9;
+  position: relative;
+}
+
+.video-container iframe {
+  width:100%;
+  height:100%;
+  border-radius:14px;
+  border: none;
+}
+
+/* SIGNUP FORM */
+.signup {
+  padding:3rem 0 4rem;
+  background: linear-gradient(135deg,#1f2336 0%,#262a4a 100%);
+  border-radius:20px;
+  margin:2rem 0;
+}
+
+.signup h2 {
+  text-align:center;
+  margin-bottom:1rem;
+}
+
+#form {
+  max-width:500px;
+  margin:0 auto;
+  display: flex;
+  flex-direction: column;
+  gap:1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap:.25rem;
+}
+
+#email {
+  padding:0.85rem 1rem;
+  border-radius:10px;
+  border:2px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  font-size:1rem;
+  outline:none;
+  transition: var(--transition);
+}
+
+#email:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(123,90,240,.4);
+}
+
+#submit {
+  padding:0.85rem 1rem;
+  border:none;
+  border-radius:10px;
+  background: var(--accent);
+  color:#fff;
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  transition: var(--transition);
+}
+
+#submit:hover {
+  filter: brightness(1.05);
+}
+
+/* FOOTER */
+.footer {
+  text-align:center;
+  padding:1.5rem 0;
+  font-size:0.9rem;
+  opacity:0.85;
+}
+
+/* RESPONSIVE */
+@media only screen and (max-width: 900px) {
+  .cards {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-title {
+    font-size:2.8rem;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .logo-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #nav-bar {
+    width:100%;
+    justify-content: flex-start;
+  }
+
+  .hero-title {
+    font-size:2.2rem;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .hero-title {
+    font-size:1.9rem;
+  }
+
+  .hero-subtitle {
+    font-size:1rem;
+  }
+
+  .cards {
+    gap: 0.75rem;
+  }
+
+  #submit {
+    width:100%;
+  }
+}
+
+
+** end of styles.css **
+
